@@ -20,21 +20,18 @@ function App() {
   const filteredAndSortedData = useMemo(() => {
     let filtered = students.slice();
 
-    // Filter by subject and score range
     if (filterSubject !== 'all') {
       filtered = filtered.filter(student => {
         const score = student[filterSubject];
         return score >= filterScoreMin && score <= filterScoreMax;
       });
     } else {
-      // If 'all' subjects selected, filter by average score
       filtered = filtered.filter(student => {
         const avg = subjects.reduce((sum, subject) => sum + student[subject], 0) / subjects.length;
         return avg >= filterScoreMin && avg <= filterScoreMax;
       });
     }
 
-    // Sort
     filtered.sort((a, b) => {
       let aVal = a[sortConfig.key];
       let bVal = b[sortConfig.key];
